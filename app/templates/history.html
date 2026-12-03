@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Session Ledger — SmartPark{% endblock %}
+{% block header_title %}Parking Session Ledger{% endblock %}
+
+{% block content %}
+<div class="saas-card" id="historyRoot">
+    <div class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="text" class="form-control form-control-sm" id="searchSessionInput" placeholder="Search by vehicle plate or ticket code...">
+        </div>
+        <div class="col-md-3">
+            <select class="form-select form-select-sm" id="filterSessionStatus">
+                <option value="">All Sessions</option>
+                <option value="ACTIVE">Active (Parked)</option>
+                <option value="COMPLETED">Completed (Exited)</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select class="form-select form-select-sm" id="filterSessionType">
+                <option value="">All Categories</option>
+                <option value="4W">4W</option>
+                <option value="2W">2W</option>
+                <option value="EV">EV</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-sm btn-indigo w-100" id="refreshHistoryBtn">Filter</button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-dark-saas align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Ticket</th>
+                    <th>Vehicle</th>
+                    <th>Type</th>
+                    <th>Bay</th>
+                    <th>Entry (UTC)</th>
+                    <th>Duration</th>
+                    <th>Fee</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody id="sessionsTableBody"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

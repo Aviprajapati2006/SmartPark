@@ -1,0 +1,281 @@
+:root {
+    --bg-canvas: #090d16;
+    --bg-surface: #111827;
+    --bg-elevated: #172033;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-indigo: #6366f1;
+    --accent-indigo-hover: #4f46e5;
+    --status-available: #10b981;
+    --status-occupied: #f43f5e;
+    --status-maintenance: #f59e0b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Sidebar & Layout */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.5rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 1.25rem;
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #6366f1, #3b82f6);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+.nav-link-saas {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.62rem 0.85rem;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.16s ease;
+    margin-bottom: 0.25rem;
+}
+
+.nav-link-saas:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.nav-link-saas.active {
+    color: #fff;
+    background: rgba(99, 102, 241, 0.16);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    background-color: rgba(17, 24, 39, 0.78);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.9rem 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+/* Cards & Surfaces */
+.saas-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.saas-card:hover {
+    border-color: var(--border-strong);
+}
+
+.kpi-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 0.35rem;
+}
+
+/* Visual Parking Slot Grid */
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+    gap: 0.85rem;
+}
+
+.slot-tile {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    position: relative;
+}
+
+.slot-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.slot-tile.AVAILABLE {
+    border-left: 3px solid var(--status-available);
+}
+
+.slot-tile.OCCUPIED {
+    border-left: 3px solid var(--status-occupied);
+    background: linear-gradient(180deg, rgba(244, 63, 94, 0.09), var(--bg-elevated));
+}
+
+.slot-tile.MAINTENANCE {
+    border-left: 3px solid var(--status-maintenance);
+    opacity: 0.82;
+}
+
+.status-pill {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+}
+
+.pill-AVAILABLE {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+}
+
+.pill-OCCUPIED {
+    background: rgba(244, 63, 94, 0.16);
+    color: #fb7185;
+}
+
+.pill-MAINTENANCE {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+}
+
+/* Form Controls & Buttons */
+.form-control, .form-select {
+    background-color: #0d1320;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #0d1320;
+    color: var(--text-primary);
+    border-color: var(--accent-indigo);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.btn-indigo {
+    background-color: var(--accent-indigo);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.52rem 1rem;
+    transition: background-color 0.15s ease;
+}
+
+.btn-indigo:hover {
+    background-color: var(--accent-indigo-hover);
+    color: #fff;
+}
+
+.modal-content {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    border-radius: 14px;
+}
+
+.table-dark-saas {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-subtle);
+}
+
+.table-dark-saas th {
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+/* Login Split Layout */
+.login-wrapper {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+}
+
+.login-hero {
+    background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.22), transparent 55%),
+                linear-gradient(160deg, #0b1020 0%, #111827 100%);
+    border-right: 1px solid var(--border-subtle);
+    padding: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+@media (max-width: 991px) {
+    .sidebar {
+        display: none;
+    }
+    .login-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .login-hero {
+        display: none;
+    }
+}

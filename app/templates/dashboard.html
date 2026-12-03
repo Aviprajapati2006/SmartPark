@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Live Operations — SmartPark{% endblock %}
+{% block header_title %}Live Operations &amp; Occupancy{% endblock %}
+
+{% block content %}
+<div id="dashboardRoot">
+    <!-- 4 KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="saas-card">
+                <div class="kpi-label">Total Capacity</div>
+                <div class="kpi-value" id="kpiTotalSlots">—</div>
+                <small class="text-secondary" id="kpiAvailText">Loading bays...</small>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="saas-card">
+                <div class="kpi-label">Live Occupancy</div>
+                <div class="kpi-value text-info" id="kpiOccupancy">—%</div>
+                <small class="text-secondary" id="kpiOccupiedText">0 active vehicles</small>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="saas-card">
+                <div class="kpi-label">Today's Revenue</div>
+                <div class="kpi-value text-success" id="kpiTodayRev">₹0</div>
+                <small class="text-secondary">Settled exits today</small>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="saas-card">
+                <div class="kpi-label">Cumulative Revenue</div>
+                <div class="kpi-value" id="kpiTotalRev">₹0</div>
+                <small class="text-secondary">All completed tickets</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visual Parking-Slot Grid -->
+    <div class="saas-card mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="h6 fw-semibold mb-0">Interactive Parking Bay Map</h2>
+                <small class="text-secondary">Click an occupied bay to settle &amp; release, or an available bay to toggle maintenance.</small>
+            </div>
+            <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" id="filterSlotStatus" style="width: 145px;">
+                    <option value="">All Statuses</option>
+                    <option value="AVAILABLE">Available</option>
+                    <option value="OCCUPIED">Occupied</option>
+                    <option value="MAINTENANCE">Maintenance</option>
+                </select>
+                <select class="form-select form-select-sm" id="filterSlotType" style="width: 135px;">
+                    <option value="">All Types</option>
+                    <option value="4W">4-Wheeler</option>
+                    <option value="2W">2-Wheeler</option>
+                    <option value="EV">EV Bay</option>
+                </select>
+            </div>
+        </div>
+        <div class="slot-grid" id="slotGridContainer"></div>
+    </div>
+
+    <!-- Analytics Charts (Chart.js) -->
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <div class="saas-card h-100">
+                <h3 class="h6 fw-semibold mb-3">7-Day Daily Revenue (INR)</h3>
+                <canvas id="revenueChart" height="210"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="saas-card h-100">
+                <h3 class="h6 fw-semibold mb-3">Vehicle Mix</h3>
+                <canvas id="vehicleChart" height="210"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="saas-card h-100">
+                <h3 class="h6 fw-semibold mb-3">Peak Entry Hours (UTC)</h3>
+                <canvas id="peakHoursChart" height="210"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

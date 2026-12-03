@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Tariffs &amp; Bays — SmartPark{% endblock %}
+{% block header_title %}Configurable Pricing &amp; Bay Provisioning{% endblock %}
+
+{% block content %}
+<div class="row g-4" id="tariffsRoot">
+    <!-- Configurable Tariff Rules -->
+    <div class="col-lg-7">
+        <div class="saas-card">
+            <h2 class="h6 fw-semibold mb-1">Dynamic Tariff Slabs</h2>
+            <p class="text-secondary small mb-3">Changes take effect immediately for all active and future checkouts.</p>
+            <div class="table-responsive">
+                <table class="table table-dark-saas align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Base Fee (₹)</th>
+                            <th>Hourly (₹)</th>
+                            <th>Grace (Mins)</th>
+                            <th>24h Cap (₹)</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rule in rules %}
+                        <tr data-vtype="{{ rule.vehicle_type }}">
+                            <td class="fw-semibold">{{ rule.vehicle_type }}</td>
+                            <td><input type="number" step="1" class="form-control form-control-sm base-fee" value="{{ '%.0f'|format(rule.base_fee) }}"></td>
+                            <td><input type="number" step="1" class="form-control form-control-sm hourly-rate" value="{{ '%.0f'|format(rule.hourly_rate) }}"></td>
+                            <td><input type="number" step="1" class="form-control form-control-sm grace-mins" value="{{ rule.grace_period_mins }}"></td>
+                            <td><input type="number" step="1" class="form-control form-control-sm daily-cap" value="{{ '%.0f'|format(rule.daily_max_cap) }}"></td>
+                            <td><button class="btn btn-sm btn-indigo save-tariff-btn">Save</button></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Parking Bay -->
+    <div class="col-lg-5">
+        <div class="saas-card">
+            <h2 class="h6 fw-semibold mb-1">Provision New Parking Bay</h2>
+            <p class="text-secondary small mb-3">Add physical slots to expand facility capacity.</p>
+            <form id="createSlotForm">
+                <div class="mb-3">
+                    <label class="form-label small text-secondary">Slot Code</label>
+                    <input type="text" class="form-control text-uppercase" name="slot_code" placeholder="D-01" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small text-secondary">Floor / Zone</label>
+                    <select class="form-select" name="floor_zone">
+                        <option value="Zone A (2W)">Zone A (2W)</option>
+                        <option value="Zone B (4W)" selected>Zone B (4W)</option>
+                        <option value="Zone C (EV)">Zone C (EV)</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small text-secondary">Vehicle Type</label>
+                    <select class="form-select" name="vehicle_type">
+                        <option value="4W">4-Wheeler (4W)</option>
+                        <option value="2W">2-Wheeler (2W)</option>
+                        <option value="EV">Electric Vehicle (EV)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-indigo w-100">Create Parking Slot</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
